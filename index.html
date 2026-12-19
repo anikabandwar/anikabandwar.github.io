@@ -1608,6 +1608,59 @@
         }
         @media(prefers-reduced-motion:reduce) { .desk-accessory { transition:none!important; } .desk-accessory:hover { transform:none; } }
 
+
+        /* Always learning — champagne-gold achievement wall */
+        #credentials { scroll-margin-top:90px; }
+        #credentials .achievement-intro { margin:-7px 0 24px; color:var(--light-brown); font-size:.94rem; line-height:1.6; }
+        .achievement-wall {
+            position:relative; padding:clamp(18px,4vw,44px);
+            background:radial-gradient(ellipse at 50% 0%,#fffaf2 0%,transparent 65%),linear-gradient(135deg,#f5e9e2,#ecddce);
+            border:1px solid #dfcdbb; border-bottom:6px solid #cfb69b; border-radius:15px;
+            box-shadow:inset 0 0 40px #c2a28714,0 12px 32px -26px #856541;
+        }
+        .achievement-featured { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.24fr) minmax(0,1fr); align-items:center; gap:clamp(10px,2vw,25px); margin:0 auto clamp(24px,4vw,42px); }
+        .achievement-collection { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(18px,2.5vw,30px) clamp(12px,2vw,23px); align-items:start; }
+        .achievement-wall .achievement-piece { display:flex; flex-direction:column; align-items:center; border:0; background:none; color:var(--brown); cursor:pointer; min-width:0; width:100%; font:inherit; text-align:center; padding:0; }
+        .achievement-frame {
+            display:block; width:100%; padding:7px; border:1px solid #927142; border-radius:2px; background:linear-gradient(135deg,#c09a5d,#ead4a4 18%,#ae854a 39%,#d7b77d 69%,#9a7643);
+            box-shadow:0 7px 11px #5137182a,inset 0 0 0 1px #f8e4b4,inset 0 0 0 4px #b08b53;
+            transition:transform .22s ease,box-shadow .22s ease;
+        }
+        .achievement-feature .achievement-frame { padding:9px; box-shadow:0 9px 16px #51371836,inset 0 0 0 1px #f8e4b4,inset 0 0 0 4px #b08b53; }
+        .achievement-center .achievement-frame { padding:11px; }
+        .achievement-mat { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:1.52; padding:7px; background:#fffdf6; border:1px solid #947749; box-shadow:inset 0 1px 4px #74614a28; overflow:hidden; }
+        .achievement-feature .achievement-mat { padding:10px; }
+        .achievement-mat img { display:block; width:100%; height:100%; object-fit:contain; }
+        .achievement-piece:hover .achievement-frame { transform:translateY(-4px); box-shadow:0 12px 18px #5137183a,inset 0 0 0 1px #f8e4b4,inset 0 0 0 4px #b08b53; }
+        .achievement-piece:focus-visible { outline:3px solid #77552d; outline-offset:6px; border-radius:3px; }
+        .achievement-caption { display:flex; flex-direction:column; gap:4px; margin-top:9px; line-height:1.35; }
+        .achievement-caption strong { font:600 .91rem/1.35 "DM Sans",sans-serif; overflow-wrap:anywhere; }
+        .achievement-feature .achievement-caption strong { font:500 clamp(1rem,1.8vw,1.35rem)/1.2 "Playfair Display",serif; }
+        .achievement-center .achievement-caption strong { font-size:clamp(1.2rem,2vw,1.55rem); }
+        .achievement-caption small { color:#6b5a4e; font-size:.73rem; line-height:1.45; }
+        .achievement-dialog { width:min(92vw,840px); max-height:90vh; overflow:auto; margin:auto; padding:clamp(20px,4vw,36px); background:var(--cream); color:var(--brown); border:1px solid #b8955b; border-top:6px solid #b8955b; border-radius:12px; box-shadow:0 18px 50px #34251b40; }
+        .achievement-dialog::backdrop { background:#332921a6; backdrop-filter:blur(3px); }
+        .achievement-dialog form { float:right; margin-left:12px; }
+        .achievement-close { font:1.5rem/1 "DM Sans",sans-serif; cursor:pointer; width:40px; height:40px; border:0; border-radius:50%; color:var(--brown); background:var(--beige); }
+        .achievement-dialog h3 { font:500 clamp(1.4rem,3vw,2rem)/1.2 "Playfair Display",serif; margin:4px 0 10px; }
+        .achievement-detail-meta { color:var(--light-brown); font-size:.9rem; margin-bottom:16px; }
+        .achievement-detail-image { clear:both; display:block; width:100%; max-height:58vh; object-fit:contain; background:var(--white); border:1px solid #e2d5c5; }
+        .achievement-detail-desc { line-height:1.65; font-size:.96rem; margin:16px 0; color:var(--light-brown); }
+        .achievement-detail-actions { display:flex; flex-wrap:wrap; gap:10px 22px; }
+        .achievement-detail-actions a { color:#805d35; font-size:.9rem; text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+        .achievement-detail-actions a[hidden] { display:none; }
+        @media(max-width:820px) { .achievement-collection { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media(max-width:570px) {
+            .achievement-wall { padding:18px 12px 24px; }
+            .achievement-featured { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; }
+            .achievement-center { grid-column:1/-1; grid-row:1; max-width:300px; justify-self:center; }
+            .achievement-collection { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; }
+            .achievement-frame { padding:5px; } .achievement-feature .achievement-frame { padding:6px; } .achievement-center .achievement-frame { padding:9px; }
+            .achievement-mat,.achievement-feature .achievement-mat { padding:4px; }
+            .achievement-caption strong { font-size:.82rem; } .achievement-caption small { font-size:.69rem; }
+        }
+        @media(prefers-reduced-motion:reduce) { .achievement-frame { transition:none; } .achievement-piece:hover .achievement-frame { transform:none; } }
+
 </style>
 
 </head>
@@ -2039,13 +2092,103 @@
                     <li>Excel</li><li>Salesforce</li><li>PowerPoint</li><li>Canva</li><li>Tableau</li><li>SQL</li><li>Python</li><li>GitHub</li><li>HTML / CSS / JavaScript</li><li>Xcode / SwiftUI</li>
                 </ul>
             </div>
-            <div class="credentials">
+            <div class="credentials" id="credentials">
                 <h3>Always <em>learning.</em></h3>
-                <div class="certificate-list">
-                    <article><h4>INSIDE LVMH Certificate</h4><p>Creation &amp; Branding</p></article>
-                    <article><h4>Six Sigma Certification</h4><p>Process improvement and operational efficiency</p></article>
-                    <article><h4>Project Destined</h4><p>Commercial Real Estate Fundamentals Certificate</p></article>
+                <p class="achievement-intro">A little wall of things I've learned along the way. Select any frame to take a closer look.</p>
+                <div class="achievement-wall">
+                    <div class="achievement-featured" aria-label="Featured credentials">
+                        <button type="button" class="achievement-piece achievement-feature" data-certificate="modeling" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/modeling.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Financial Modeling</strong><small>Project Destined · March 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece achievement-feature achievement-center" data-certificate="lvmh" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/lvmh.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>INSIDE LVMH</strong><small>LVMH · July 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece achievement-feature" data-certificate="sigma" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/sigma.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Lean Six Sigma White Belt</strong><small>CDW · June 2026</small></span>
+                    </button>
+                    </div>
+                    <div class="achievement-collection" aria-label="More credentials">
+                        <button type="button" class="achievement-piece" data-certificate="citi" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/citi.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Wealth Job Simulation</strong><small>Citi · Forage · September 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="usbank" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/usbank.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Access-to-Ascend</strong><small>U.S. Bank · Project Destined · May 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="greystar" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/greystar.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Investments &amp; Development</strong><small>Greystar · Project Destined · April 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="realterm" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/realterm.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Transportation &amp; Logistics Real Estate</strong><small>Realterm · Project Destined · March 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="privateequity" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/privateequity.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Real Estate Private Equity</strong><small>Project Destined · July 2025</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="property" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/property.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Property Management Fundamentals</strong><small>Project Destined · April 2025</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="commercial" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/commercial.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Commercial Real Estate Fundamentals</strong><small>Project Destined · February 2025</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="intel" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/intel.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Education Market</strong><small>Intel · November 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="copilot" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/copilot.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Microsoft 365 Copilot for Work</strong><small>LinkedIn Learning · May 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="ai" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/ai.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>AI Literacy for Everyone</strong><small>LinkedIn Learning · April 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="xaas" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/xaas.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Everything as a Service</strong><small>LinkedIn Learning · December 2025</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="mobile" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/mobile.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Mobile Application Development</strong><small>Kode With Klossy · July 2023</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="okr" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/okr.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Goal Setting: OKRs</strong><small>LinkedIn Learning · May 2025</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="listening" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/listening.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Effective Listening</strong><small>LinkedIn Learning · February 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="tune" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/tune.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Foster Interpersonal Communication</strong><small>LinkedIn Learning · April 2026</small></span>
+                    </button>
+                        <button type="button" class="achievement-piece" data-certificate="communication" aria-haspopup="dialog" aria-controls="achievement-dialog">
+                        <span class="achievement-frame"><span class="achievement-mat"><img src="images/certificates/communication.webp" alt="" loading="lazy" decoding="async"></span></span>
+                        <span class="achievement-caption"><strong>Interpersonal Communication</strong><small>LinkedIn Learning · April 2026</small></span>
+                    </button>
+                    </div>
                 </div>
+                <dialog id="achievement-dialog" class="achievement-dialog" aria-labelledby="achievement-dialog-title">
+                    <form method="dialog"><button class="achievement-close" aria-label="Close certificate">×</button></form>
+                    <h3 id="achievement-dialog-title"></h3>
+                    <p class="achievement-detail-meta"></p>
+                    <img class="achievement-detail-image" alt="Certificate artwork">
+                    <p class="achievement-detail-desc"></p>
+                    <div class="achievement-detail-actions">
+                        <a class="achievement-verify" target="_blank" rel="noopener noreferrer" hidden>View credential ↗</a>
+                        <a class="achievement-full" target="_blank" rel="noopener noreferrer">Open full-size artwork ↗</a>
+                    </div>
+                </dialog>
+                <noscript><p>Open a certificate image to view the full-size artwork.</p><ul><li><a href="images/certificates/modeling.webp">Financial Modeling Certificate Program</a> — <a href="https://certificates.projectdestined.com/credentials/4dec7188-b970-4a13-a8ff-5d19a8dfd390?preview=1">View credential</a></li><li><a href="images/certificates/lvmh.webp">INSIDE LVMH Certificate</a></li><li><a href="images/certificates/sigma.webp">CDW Lean Six Sigma White Belt</a></li><li><a href="images/certificates/citi.webp">Citi Wealth Job Simulation</a> — <a href="https://www.theforage.com/completion-certificates/8eNRcRqBZM9HLvwGw/249ruQ55C2R3ZAjnt_8eNRcRqBZM9HLvwGw_6aa5c474707c12e17fd4fefa_1789952882963_completion_certificate.pdf">View credential</a></li><li><a href="images/certificates/usbank.webp">U.S. Bank Access-to-Ascend Bridge Program</a> — <a href="https://certificates.projectdestined.com/credentials/ed9c648c-64b0-486b-b03d-0604fd0eaf7c?preview=1">View credential</a></li><li><a href="images/certificates/greystar.webp">Greystar Investments &amp; Development Bridge Program</a> — <a href="https://certificates.projectdestined.com/credentials/754dbd24-e7b2-4c1e-bf83-8d5698e38790?preview=1">View credential</a></li><li><a href="images/certificates/realterm.webp">Realterm Transportation &amp; Logistics Real Estate Investments Bridge Program</a> — <a href="https://certificates.projectdestined.com/credentials/6bccb5f8-a068-4637-b532-78406ac60a92?preview=1">View credential</a></li><li><a href="images/certificates/privateequity.webp">Real Estate Private Equity Internship Program</a> — <a href="https://certificates.projectdestined.com/credentials/b2b50e2c-bdd7-40a7-bbe0-2bded3174f7c?preview=1">View credential</a></li><li><a href="images/certificates/property.webp">Real Estate Property Management Fundamentals Certificate Program</a></li><li><a href="images/certificates/commercial.webp">Commercial Real Estate Fundamentals</a></li><li><a href="images/certificates/intel.webp">Intel Partner Solution — Education Market</a> — <a href="https://www.credly.com/badges/10061342-b2ff-43ff-858c-286f799fafa7/linked_in_profile">View credential</a></li><li><a href="images/certificates/copilot.webp">Learning Microsoft 365 Copilot for Work</a></li><li><a href="images/certificates/ai.webp">Your Top AI Questions Answered: AI Literacy for Everyone</a></li><li><a href="images/certificates/xaas.webp">Everything as a Service (XaaS) is the Future of Business</a></li><li><a href="images/certificates/mobile.webp">Mobile Application Development Curriculum</a></li><li><a href="images/certificates/okr.webp">Goal Setting: Objectives and Key Results (OKRs)</a></li><li><a href="images/certificates/listening.webp">Effective Listening (2019)</a></li><li><a href="images/certificates/tune.webp">Get in Tune: Foster Interpersonal Communication and Connection at Work</a></li><li><a href="images/certificates/communication.webp">Interpersonal Communication</a></li></ul></noscript>
             </div>
         </div>
     </section>
@@ -2227,6 +2370,34 @@
                 const r = detail.getBoundingClientRect();
                 if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) detail.close();
             });
+        });
+
+
+        // Certificate wall: original artwork, metadata and issuer verification.
+        const achievementData = {"modeling":{"title":"Financial Modeling Certificate Program","issuer":"Project Destined","date":"March 26, 2026","desc":"Building financial models and evaluating investment decisions.","url":"https://certificates.projectdestined.com/credentials/4dec7188-b970-4a13-a8ff-5d19a8dfd390?preview=1"},"lvmh":{"title":"INSIDE LVMH Certificate","issuer":"LVMH","date":"July 15, 2026","desc":"The luxury industry and LVMH ecosystem, specializing in Creation & Branding and Retail & Customer Experience.","url":""},"sigma":{"title":"CDW Lean Six Sigma White Belt","issuer":"CDW","date":"June 23, 2026","desc":"Process improvement and operational efficiency through CDW's Business Transformation Solutions intern certification.","url":""},"citi":{"title":"Citi Wealth Job Simulation","issuer":"Citi · Forage","date":"September 21, 2026","desc":"Practical simulated tasks in client discovery, portfolio proposals, investment rationale and client communication.","url":"https://www.theforage.com/completion-certificates/8eNRcRqBZM9HLvwGw/249ruQ55C2R3ZAjnt_8eNRcRqBZM9HLvwGw_6aa5c474707c12e17fd4fefa_1789952882963_completion_certificate.pdf"},"usbank":{"title":"U.S. Bank Access-to-Ascend Bridge Program","issuer":"U.S. Bank · Project Destined","date":"May 1, 2026","desc":"Exploring banking and real estate finance through the Access-to-Ascend Bridge Program.","url":"https://certificates.projectdestined.com/credentials/ed9c648c-64b0-486b-b03d-0604fd0eaf7c?preview=1"},"greystar":{"title":"Greystar Investments & Development Bridge Program","issuer":"Greystar · Project Destined","date":"April 28, 2026","desc":"Exploring real estate investment and development.","url":"https://certificates.projectdestined.com/credentials/754dbd24-e7b2-4c1e-bf83-8d5698e38790?preview=1"},"realterm":{"title":"Realterm Transportation & Logistics Real Estate Investments Bridge Program","issuer":"Realterm · Project Destined","date":"March 17, 2026","desc":"Exploring real estate investments in transportation and logistics.","url":"https://certificates.projectdestined.com/credentials/6bccb5f8-a068-4637-b532-78406ac60a92?preview=1"},"privateequity":{"title":"Real Estate Private Equity Internship Program","issuer":"Project Destined","date":"July 4, 2025","desc":"Hands-on real estate investing, underwriting and investment analysis.","url":"https://certificates.projectdestined.com/credentials/b2b50e2c-bdd7-40a7-bbe0-2bded3174f7c?preview=1"},"property":{"title":"Real Estate Property Management Fundamentals Certificate Program","issuer":"Project Destined","date":"April 14, 2025","desc":"Fundamentals of managing real estate assets and property operations.","url":""},"commercial":{"title":"Commercial Real Estate Fundamentals","issuer":"Project Destined","date":"February 12, 2025","desc":"Completion of levels 1, 2 and 3 of the CRE Fundamentals program.","url":""},"intel":{"title":"Intel Partner Solution — Education Market","issuer":"Intel","date":"November 2026","desc":"Intel education market badge.","url":"https://www.credly.com/badges/10061342-b2ff-43ff-858c-286f799fafa7/linked_in_profile"},"copilot":{"title":"Learning Microsoft 365 Copilot for Work","issuer":"LinkedIn Learning","date":"May 21, 2026","desc":"AI for business, Microsoft Copilot and AI productivity.","url":""},"ai":{"title":"Your Top AI Questions Answered: AI Literacy for Everyone","issuer":"LinkedIn Learning","date":"April 12, 2026","desc":"Building foundational AI literacy and understanding artificial intelligence.","url":""},"xaas":{"title":"Everything as a Service (XaaS) is the Future of Business","issuer":"LinkedIn Learning","date":"December 24, 2025","desc":"Exploring the everything-as-a-service business model.","url":""},"mobile":{"title":"Mobile Application Development Curriculum","issuer":"Kode With Klossy","date":"July 21, 2023","desc":"Mobile app development using Swift, SwiftUI and Xcode.","url":""},"okr":{"title":"Goal Setting: Objectives and Key Results (OKRs)","issuer":"LinkedIn Learning","date":"May 1, 2025","desc":"Using objectives and key results to set measurable goals.","url":""},"listening":{"title":"Effective Listening (2019)","issuer":"LinkedIn Learning","date":"February 24, 2026","desc":"Active listening skills for clearer communication.","url":""},"tune":{"title":"Get in Tune: Foster Interpersonal Communication and Connection at Work","issuer":"LinkedIn Learning","date":"April 6, 2026","desc":"Interpersonal communication and social perceptiveness in the workplace.","url":""},"communication":{"title":"Interpersonal Communication","issuer":"LinkedIn Learning","date":"April 6, 2026","desc":"Developing interpersonal communication skills.","url":""}};
+        const achievementDialog = document.getElementById('achievement-dialog');
+        document.querySelectorAll('.achievement-piece').forEach(piece => {
+            piece.addEventListener('click', () => {
+                const id = piece.dataset.certificate;
+                const cert = achievementData[id];
+                if (!cert) return;
+                achievementDialog.querySelector('h3').textContent = cert.title;
+                achievementDialog.querySelector('.achievement-detail-meta').textContent = cert.issuer + ' · ' + cert.date;
+                achievementDialog.querySelector('.achievement-detail-desc').textContent = cert.desc;
+                const image = achievementDialog.querySelector('.achievement-detail-image');
+                image.src = 'images/certificates/' + id + '.webp';
+                image.alt = cert.title + ' awarded to Anika Bandwar';
+                achievementDialog.querySelector('.achievement-full').href = image.src;
+                const verify = achievementDialog.querySelector('.achievement-verify');
+                verify.hidden = !cert.url;
+                if(cert.url) verify.href = cert.url; else verify.removeAttribute('href');
+                achievementDialog.showModal();
+            });
+        });
+        achievementDialog.addEventListener('click', event => {
+            if(event.target !== achievementDialog) return;
+            const r = achievementDialog.getBoundingClientRect();
+            if(event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) achievementDialog.close();
         });
 
     </script>
