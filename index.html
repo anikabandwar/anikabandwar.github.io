@@ -1526,6 +1526,88 @@
             .volume { min-height:255px; padding:24px 16px 24px 22px; font-size:22px; outline-offset:-10px; }
             .volume small { font-size:12px; }
         }
+
+        /* Interactive skills desk */
+        .desk-intro { color:var(--light-brown); font-size:.94rem; margin:-8px 0 20px; line-height:1.6; }
+        .skills-desk {
+            position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,3.1fr) minmax(0,1fr);
+            grid-template-areas:"lens laptop notebook"; align-items:end; gap:clamp(12px,2.3vw,32px);
+            padding:clamp(22px,4.3vw,56px) clamp(14px,3vw,40px) 30px;
+            border:1px solid #d8c3aa; border-bottom:8px solid #b99b7d; border-radius:18px;
+            background: repeating-linear-gradient(0deg,transparent 0 38px,rgba(124,89,54,.035) 38px 39px),
+                linear-gradient(155deg,#f5ece0,#e5ceba);
+            box-shadow:0 14px 25px -20px #8b6a4b64;
+        }
+        .skills-desk button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+        .skills-desk button:focus-visible, .desk-dialog button:focus-visible, .desk-dialog a:focus-visible { outline:3px solid #825b32; outline-offset:4px; }
+        .desk-laptop { grid-area:laptop; min-width:0; }
+        .desk-screen { position:relative; padding:16px 10px 12px; border-radius:14px 14px 4px 4px; background:linear-gradient(135deg,#514b49,#2f2c2a); box-shadow:0 12px 24px #54433038; }
+        .desk-screen::before { content:""; position:absolute; top:6px; left:50%; width:5px; height:5px; background:#b1a9a2; border-radius:50%; transform:translateX(-50%); }
+        .desk-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px; border-radius:5px; overflow:hidden; background:#a99a8e; }
+        .skills-desk .desk-screen-button { border:0; text-align:left; background:#f7faf4; display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:clamp(14px,2.6vw,28px) clamp(12px,2vw,22px); min-height:248px; }
+        .skills-desk .desk-screen-button.marketing-side { background:#fcedee; }
+        .desk-screen-button:hover { filter:brightness(.96); }
+        .desk-screen-button:focus-visible { outline-offset:-4px!important; }
+        .desk-screen-title { font-family:"Playfair Display",serif; font-size:clamp(1.25rem,2.5vw,2rem); font-weight:500; line-height:1.15; margin:12px 0 7px; }
+        .desk-screen-button .desk-summary { font-size:.84rem; color:#534e48; line-height:1.55; }
+        .desk-open { display:inline-flex; align-items:center; gap:6px; font-size:.76rem; font-weight:600; line-height:1.4; padding-top:14px; margin-top:auto; color:#725330; }
+        .desk-open span { font-size:1.05rem; }
+        .desk-finance-icon { width:80px; max-width:100%; height:52px; border:1px solid #99b39d; border-radius:3px; display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:9px repeat(3,1fr); overflow:hidden; box-shadow:3px 3px 0 #dce6da; }
+        .desk-finance-icon i { border:0 solid #b7c8b8; border-right-width:1px; border-bottom-width:1px; background:#f8faf5; }
+        .desk-finance-icon i:nth-child(-n+3) { background:#6b8a70; }
+        .desk-finance-icon i:nth-child(3n) { border-right:0; }
+        .desk-finance-icon i:nth-last-child(-n+3) { border-bottom:0; background:#dce9d9; }
+        .desk-marketing-icon { width:80px; max-width:100%; height:52px; display:grid; grid-template:1fr 1fr / 1.35fr 1fr; gap:3px; border:1px solid #cda7a7; border-radius:4px; padding:3px; background:#fff9f6; box-shadow:3px 3px 0 #ecd3d5; }
+        .desk-marketing-icon i { background:#ca929b; border-radius:2px; }
+        .desk-marketing-icon i:first-child { grid-row:span 2; background:radial-gradient(circle,#e7c4c5 0 29%,transparent 30%),#a97681; }
+        .desk-marketing-icon i:last-child { background:#e0bfaa; }
+        .desk-keyboard { height:34px; position:relative; margin:0 -5%; border-radius:3px 3px 14px 14px; background:linear-gradient(#b2a9a3 0%,#e9e2dc 26%,#c6bbb2 78%,#9e9187 83%,#b6a99e 100%); box-shadow:0 8px 10px #59433035; }
+        .desk-keyboard::before { content:""; position:absolute; top:5px; left:21%; width:58%; height:13px; border-radius:2px; background:repeating-linear-gradient(90deg,transparent 0 7px,#cbc1ba 7px 9px),repeating-linear-gradient(0deg,#6d6560 0 4px,#cbc1ba 4px 6px); opacity:.65; }
+        .desk-keyboard::after { content:""; position:absolute; bottom:4px; left:42%; width:16%; height:5px; border:1px solid #a99d94; border-radius:2px; }
+        .skills-desk .desk-accessory { position:relative; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; border:none; background:none; text-align:center; padding:10px 0; border-radius:10px; gap:6px; transition:transform .2s; }
+        .desk-accessory:hover { transform:translateY(-4px); }
+        .desk-accessory strong { display:block; font-family:"Playfair Display",serif; font-size:clamp(.97rem,1.7vw,1.3rem); font-weight:600; line-height:1.2; }
+        .desk-accessory .desk-open { padding-top:0; }
+        .desk-lens { grid-area:lens; }
+        .desk-lens-art { display:grid; place-items:center; position:relative; width:min(90%,114px); aspect-ratio:1; margin:0 0 28px; border-radius:50%; border:7px solid #ac8851; background:radial-gradient(ellipse at 31% 18%,#ffffffa9 0 9%,transparent 10%),linear-gradient(125deg,#ffffffe0,#f3efe6aa 60%,#dacdc0c9); box-shadow:inset 0 0 0 2px #d2b882,1px 6px 12px #75593b38; transform:rotate(-25deg); }
+        .desk-lens-art::before { position:absolute; content:""; width:13%; height:62%; top:94%; left:43.5%; border-radius:4px 4px 8px 8px; z-index:-1; background:linear-gradient(90deg,#81664a,#b88f62 55%,#876b4f); box-shadow:3px 5px 8px #77583a30; }
+        .desk-lens-art::after { content:"?"; font:italic 500 2.5rem "Playfair Display",serif; color:#725330; transform:rotate(25deg); }
+        .desk-notebook { grid-area:notebook; }
+        .desk-notebook-art { width:min(86%,104px); aspect-ratio:0.77; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px; border:1px solid #b88b87; border-left:5px solid #b48281; border-radius:3px 8px 8px 3px; background:linear-gradient(135deg,#f3d9d8,#e7bcba); box-shadow:3px 4px 0 #fff9ef,4px 6px 0 #b49380,7px 10px 15px #76594140; transform:rotate(7deg); margin-bottom:14px; }
+        .desk-notebook-art i { display:block; width:57%; height:2px; background:#ab7f74a0; }
+        .desk-notebook-art i:first-child { width:42%; height:13px; border:1px solid #b48281; background:#fff5e7; border-radius:2px; }
+        .desk-toolbox { margin:22px 0 46px; }
+        .desk-toolbox h3 { font-size:.94rem; font-weight:600; }
+        .desk-toolbox .tool-list { margin-top:10px; }
+        .desk-dialog { margin:auto; width:min(92vw,560px); max-height:85vh; overflow:auto; background:var(--white); border:1px solid #ddcbb8; border-top:5px solid var(--desk-accent,#b8955b); color:var(--brown); border-radius:12px; padding:clamp(22px,5vw,42px); box-shadow:0 18px 60px #34251b30; }
+        .desk-dialog::backdrop { background:#33292195; backdrop-filter:blur(2px); }
+        .desk-dialog form { float:right; margin-left:14px; }
+        .desk-dialog form button { width:36px; height:36px; border:0; background:#f2e7db; color:var(--brown); border-radius:50%; font:1.5rem/1 "DM Sans",sans-serif; cursor:pointer; }
+        .desk-dialog h3 { font:500 clamp(1.65rem,4vw,2rem)/1.25 "Playfair Display",serif; margin:5px 0 16px; }
+        .desk-dialog p { line-height:1.7; margin:0 0 16px; color:var(--light-brown); }
+        .desk-dialog ul { padding-left:20px; margin:0 0 18px; line-height:1.7; font-size:.94rem; }
+        .desk-dialog a { font-size:.9rem; color:#805d35; font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+        @media(max-width:760px) {
+            .skills-desk { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"laptop laptop" "lens notebook"; gap:25px 14px; padding:22px 22px 16px; }
+            .skills-desk .desk-screen-button { min-height:200px; }
+            .desk-keyboard { height:29px; }
+            .desk-lens-art { width:70px; border-width:5px; margin-bottom:24px; }
+            .desk-lens-art::after { font-size:1.9rem; }
+            .desk-notebook-art { width:63px; gap:6px; }
+            .desk-accessory strong { font-size:1.06rem; }
+        }
+        @media(max-width:420px) {
+            .skills-desk { padding:16px 14px 12px; }
+            .desk-screen { padding:13px 7px 8px; }
+            .skills-desk .desk-screen-button { min-height:180px; padding:12px 9px; }
+            .desk-screen-button .desk-summary { font-size:.75rem; }
+            .desk-screen-title { font-size:1.18rem; }
+            .desk-finance-icon,.desk-marketing-icon { width:53px; height:35px; }
+            .desk-finance-icon { grid-template-rows:6px repeat(3,1fr); }
+            .desk-open { font-size:.7rem; }
+        }
+        @media(prefers-reduced-motion:reduce) { .desk-accessory { transition:none!important; } .desk-accessory:hover { transform:none; } }
+
 </style>
 
 </head>
@@ -1889,24 +1971,72 @@
     <section id="skills" class="profile-section">
         <div class="profile-wrap">
             <h2 class="profile-title">What I <em>work with.</em></h2>
-            <div class="expertise-grid">
-                <article><h3>Financial analysis</h3><p>Financial modeling, valuation, investment analysis, real estate underwriting, managerial accounting</p></article>
-                <article><h3>Marketing &amp; psychology</h3><p>Consumer behavior, brand strategy, market research, creative direction, professional selling</p></article>
-                <article><h3>Technology &amp; analytics</h3><p>Data analysis, visualization, database querying, programming fundamentals, web and app prototyping</p></article>
-                <article><h3>Business &amp; strategy</h3><p>Business development, process improvement, project management, stakeholder communication</p></article>
+
+            <p class="desk-intro">Take a look around my desk. Click any object to see what I use it for.</p>
+            <div class="skills-desk">
+                <div class="desk-laptop">
+                    <div class="desk-screen">
+                        <div class="desk-split">
+                            <button type="button" class="desk-screen-button finance-side" aria-haspopup="dialog" aria-controls="desk-finance">
+                                <span class="desk-finance-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                                <span class="desk-screen-title">Finance</span>
+                                <span class="desk-summary">Modeling, valuation &amp; investment analysis</span>
+                                <span class="desk-open">Explore <span aria-hidden="true">↗</span></span>
+                            </button>
+                            <button type="button" class="desk-screen-button marketing-side" aria-haspopup="dialog" aria-controls="desk-marketing">
+                                <span class="desk-marketing-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="desk-screen-title">Marketing</span>
+                                <span class="desk-summary">Research, brand strategy &amp; creative work</span>
+                                <span class="desk-open">Explore <span aria-hidden="true">↗</span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="desk-keyboard" aria-hidden="true"></div>
+                </div>
+                <button type="button" class="desk-accessory desk-lens" aria-haspopup="dialog" aria-controls="desk-psychology">
+                    <span class="desk-lens-art" aria-hidden="true"></span>
+                    <strong>Psychology</strong>
+                    <span class="desk-open">A closer look <span aria-hidden="true">↗</span></span>
+                </button>
+                <button type="button" class="desk-accessory desk-notebook" aria-haspopup="dialog" aria-controls="desk-workflows">
+                    <span class="desk-notebook-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                    <strong>Tools &amp; workflows</strong>
+                    <span class="desk-open">Open notebook <span aria-hidden="true">↗</span></span>
+                </button>
             </div>
-            <div class="toolbox">
+            <dialog id="desk-finance" class="desk-dialog" aria-labelledby="desk-finance-title" style="--desk-accent:#73917a">
+                <form method="dialog"><button aria-label="Close finance">×</button></form>
+                <h3 id="desk-finance-title">Finance</h3>
+                <p>I like putting financial concepts to work in Excel. Through Project Destined and my coursework, I've built models to understand how an investment performs and what goes into a financial decision.</p>
+                <ul><li>Financial modeling and valuation</li><li>Investment analysis, forecasting and real estate underwriting</li><li>Financial and managerial accounting</li></ul>
+                <a href="#projects">See my finance projects</a>
+            </dialog>
+            <dialog id="desk-marketing" class="desk-dialog" aria-labelledby="desk-marketing-title" style="--desk-accent:#c68b97">
+                <form method="dialog"><button aria-label="Close marketing">×</button></form>
+                <h3 id="desk-marketing-title">Marketing</h3>
+                <p>What draws me to marketing is how much you have to understand your audience before you can create something for them. I enjoy doing the research and then bringing an idea to life.</p>
+                <ul><li>Market research and consumer insights</li><li>Brand strategy, campaign development and creative direction</li><li>Professional selling and presentations</li></ul>
+                <a href="#projects">See my marketing projects</a>
+            </dialog>
+            <dialog id="desk-psychology" class="desk-dialog" aria-labelledby="desk-psychology-title">
+                <form method="dialog"><button aria-label="Close psychology">×</button></form>
+                <h3 id="desk-psychology-title">Psychology</h3>
+                <p>Consumer behavior got me wondering why people make the choices they do. That curiosity led me to pick up a psychology minor, and it shapes how I approach marketing and working with people.</p>
+                <ul><li>Consumer decision-making and motivation</li><li>Cialdini's principles of influence, applied in consumer behavior coursework</li></ul>
+                <a href="#projects">See my consumer insights work</a>
+            </dialog>
+            <dialog id="desk-workflows" class="desk-dialog" aria-labelledby="desk-workflows-title" style="--desk-accent:#ba8986">
+                <form method="dialog"><button aria-label="Close tools and workflows">×</button></form>
+                <h3 id="desk-workflows-title">Tools &amp; workflows</h3>
+                <p>I'm always looking for a better way to get work done. At CDW, I built an AI agent to help with meeting preparation, and I use Salesforce in my business development work.</p>
+                <ul><li>Data analysis, visualization and database querying</li><li>Process improvement, project management and stakeholder communication</li><li>Programming fundamentals, web and app prototyping</li></ul>
+                <a href="#projects">See my technology and strategy projects</a>
+            </dialog>
+            <noscript><p class="desk-intro">Finance: financial modeling, valuation and underwriting. Marketing: research, consumer insights and branding. Psychology: decisions and influence. Workflows: Salesforce, AI-assisted meeting preparation, analytics and process improvement.</p></noscript>
+            <div class="desk-toolbox">
                 <h3>Tools I've used</h3>
                 <ul class="tool-list">
-                    <li>Excel</li>
-                    <li>Tableau</li>
-                    <li>SQL</li>
-                    <li>Python</li>
-                    <li>Canva</li>
-                    <li>PowerPoint</li>
-                    <li>GitHub</li>
-                    <li>HTML / CSS / JavaScript</li>
-                    <li>Xcode / SwiftUI</li>
+                    <li>Excel</li><li>Salesforce</li><li>PowerPoint</li><li>Canva</li><li>Tableau</li><li>SQL</li><li>Python</li><li>GitHub</li><li>HTML / CSS / JavaScript</li><li>Xcode / SwiftUI</li>
                 </ul>
             </div>
             <div class="credentials">
@@ -2083,6 +2213,19 @@
                 const selected = button.dataset.filter;
                 portfolioFilters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
                 portfolioGroups.forEach(group => { group.hidden = selected !== "all" && group.dataset.category !== selected; });
+            });
+        });
+
+
+        // Open the skill desk objects with native, keyboard-accessible dialogs.
+        document.querySelectorAll('.skills-desk [aria-controls]').forEach(button => {
+            const detail = document.getElementById(button.getAttribute('aria-controls'));
+            button.addEventListener('click', () => detail.showModal());
+            detail.querySelector('a').addEventListener('click', () => detail.close());
+            detail.addEventListener('click', event => {
+                if (event.target !== detail) return;
+                const r = detail.getBoundingClientRect();
+                if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) detail.close();
             });
         });
 
