@@ -1423,6 +1423,34 @@
             }
         }
 
+    
+        /* Curated portfolio case studies */
+        .portfolio-intro { max-width: 680px; color: var(--light-brown); line-height: 1.75; margin: 12px 0 18px; }
+        .portfolio-folder-link { display:inline-flex; gap:8px; align-items:center; text-decoration:underline; text-underline-offset:5px; color:var(--brown); font-weight:600; font-size:.93rem; }
+        .portfolio-filters { display:flex; flex-wrap:wrap; gap:9px; margin:30px 0 38px; }
+        .portfolio-filters button { font:inherit; font-size:.84rem; color:var(--brown); background:transparent; padding:10px 15px; border:1px solid #c5af92; border-radius:24px; cursor:pointer; transition: background .2s, color .2s; }
+        .portfolio-filters button:hover { background:var(--beige); }
+        .portfolio-filters button[aria-pressed="true"] { background:var(--brown); color:var(--white); border-color:var(--brown); }
+        .portfolio-filters button:focus-visible, .portfolio-card-link:focus-visible, .portfolio-folder-link:focus-visible { outline:2px solid var(--dark-gold); outline-offset:4px; }
+        .portfolio-group { margin: 0 0 38px; }
+        .portfolio-group[hidden] { display:none !important; }
+        .portfolio-group-heading { font-family:"Playfair Display",serif; font-size:clamp(1.4rem,2.5vw,1.9rem); font-weight:500; margin:0 0 15px; padding-bottom:12px; border-bottom:1px solid #d7c4ae; }
+        .portfolio-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+        .portfolio-card { --category:#a48d72; display:flex; flex-direction:column; background:var(--white); border:1px solid #e2d5c5; border-top:4px solid var(--category); border-radius:8px; padding:22px 24px; min-width:0; transition:box-shadow .2s, transform .2s; }
+        .portfolio-card:hover { transform: translateY(-2px); box-shadow:0 7px 22px rgba(64,55,47,.07); }
+        .portfolio-card.finance { --category:#6e8e83; }
+        .portfolio-card.marketing { --category:#bb7f91; }
+        .portfolio-card.analytics { --category:#7f94a6; }
+        .portfolio-card.strategy { --category:#ba975f; }
+        .portfolio-card h4 { font-family:"Playfair Display",serif; font-size:1.38rem; font-weight:600; line-height:1.25; margin:0 0 10px; }
+        .portfolio-card p { color:var(--light-brown); font-size:.9rem; line-height:1.6; margin-bottom:14px; }
+        .portfolio-tags { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0 0 18px; padding:0; }
+        .portfolio-tags li { font-size:.72rem; color:var(--brown); background:var(--cream); border:1px solid #e5d8ca; padding:4px 9px; border-radius:20px; }
+        .portfolio-card-link { margin-top:auto; align-self:flex-start; padding:8px 0 4px; color:var(--brown); font-size:.86rem; font-weight:600; border-bottom:1px solid var(--category); }
+        .portfolio-card-link span { margin-left:3px; }
+        @media (max-width: 640px) { .portfolio-grid { grid-template-columns:1fr; } .portfolio-card { padding:18px; } .portfolio-filters { gap:7px; margin:24px 0 28px; } .portfolio-filters button { font-size:.78rem; padding:9px 12px; } }
+        @media (prefers-reduced-motion:reduce) { .portfolio-card { transition:none; } .portfolio-card:hover { transform:none; } }
+
     </style>
 
 </head>
@@ -1907,135 +1935,119 @@
     ========================== -->
 
     <section id="projects">
-
         <div class="projects-section">
-
-            <div class="reveal">
-
-                <p class="section-label">
-                    03 / Selected Work
-                </p>
-
-
-                <h2 class="section-title">
-
-                    Things I've
-
-                    <em>
-                        created.
-                    </em>
-
-                </h2>
-
+            <div>
+                <p class="section-label">03 / Selected Work</p>
+                <h2 class="section-title">Things I've <em>created.</em></h2>
+                <p class="portfolio-intro">A collection of projects across finance, marketing, analytics, and business strategy. Each case study summarizes my approach, contributions, and skills, with links to the original work.</p>
+                <a class="portfolio-folder-link" href="https://drive.google.com/drive/folders/1LbNqCZilxtIYe1TfApR8xQwWo--2cGqd?usp=sharing" target="_blank" rel="noopener noreferrer">Browse all one-pagers on Google Drive <span aria-hidden="true">↗</span></a>
             </div>
-
-
-<!-- PROJECT 1 -->
-
-<a href="https://docs.google.com/spreadsheets/d/13a7ZuEjpYEzhmIkHsaUfE-C5-lgdDfjF/edit?usp=sharing&ouid=114612995693579601063&rtpof=true&sd=true"
-   class="project reveal">
-
-    <div class="project-number">
-        01
-    </div>
-
-    <div>
-
-        <h3>
-            Managerial Accounting Project
-        </h3>
-
-        <p>
-            Analyzed business costs, financial data, and managerial accounting concepts to evaluate performance and support better decision-making.
-        </p>
-
-        <div class="project-tags">
-            <span class="tag">Managerial Accounting</span>
-            <span class="tag">Financial Analysis</span>
-            <span class="tag">Excel</span>
-            <span class="tag">Business Strategy</span>
+            <div class="portfolio-filters" role="group" aria-label="Filter projects by discipline">
+                <button type="button" aria-pressed="true" data-filter="all">All projects</button>
+                <button type="button" aria-pressed="false" data-filter="finance">Finance &amp; Accounting</button>
+                <button type="button" aria-pressed="false" data-filter="marketing">Marketing &amp; Consumer Insights</button>
+                <button type="button" aria-pressed="false" data-filter="analytics">Data Analytics &amp; Technology</button>
+                <button type="button" aria-pressed="false" data-filter="strategy">Business Strategy &amp; Operations</button>
+            </div>
+            <div class="portfolio-group" data-category="finance">
+                <h3 class="portfolio-group-heading">Finance &amp; Accounting</h3>
+                <div class="portfolio-grid">
+                    <article class="portfolio-card finance">
+                        <h4>Aurora Expansion</h4>
+                        <p>Capital budgeting and financial modeling for a five-year expansion case, comparing two investment alternatives and communicating an executive recommendation.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Financial modeling</li><li>NPV &amp; IRR</li><li>Sensitivity analysis</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1zj9nZbh6UHMA-aY5tNIowXWvVtTFkF41/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Aurora Expansion">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card finance">
+                        <h4>Project Destined</h4>
+                        <p>Ten-year real estate underwriting model for a 31-unit residential property, including cash flows, debt sizing, and investment returns.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Real estate</li><li>Underwriting</li><li>Excel</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1ud4uryaVTTXdXEIfkVZfBa08UfJ8U8Rz/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Project Destined">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card finance">
+                        <h4>Fashionable Leather</h4>
+                        <p>Managerial accounting case study evaluating costs, profitability, and business decisions.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Cost analysis</li><li>Managerial accounting</li><li>Excel</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/18KLLqSiIar8YNjw0T3jCIHwyYb_O4I-x/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Fashionable Leather">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+            <div class="portfolio-group" data-category="marketing">
+                <h3 class="portfolio-group-heading">Marketing &amp; Consumer Insights</h3>
+                <div class="portfolio-grid">
+                    <article class="portfolio-card marketing">
+                        <h4>Bring Back the Color</h4>
+                        <p>Independent about-face × Crayola mock collaboration, with a brand strategy deck, product concept, and five-part Instagram campaign.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Brand strategy</li><li>Creative direction</li><li>Canva</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1cZyBAZFr_RkIJYE8PQrYHKRmq_Qf6wIZ/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Bring Back the Color">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card marketing">
+                        <h4>Jane Jet</h4>
+                        <p>Marketing case study exploring brand positioning and strategic recommendations through a team presentation.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Marketing strategy</li><li>Presentation</li><li>Branding</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/16K1Kk1Ny0HKogVbBQaXAmeximxITU04Y/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Jane Jet">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card marketing">
+                        <h4>Cabo San Viejo</h4>
+                        <p>Applied Cialdini’s principles of influence to a customer retention and loyalty strategy for a hospitality case.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Consumer psychology</li><li>Customer retention</li><li>Influence</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1xDYXfZgD2k31tkxIXif5q1lloU_ujl3v/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Cabo San Viejo">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+            <div class="portfolio-group" data-category="analytics">
+                <h3 class="portfolio-group-heading">Data Analytics &amp; Technology</h3>
+                <div class="portfolio-grid">
+                    <article class="portfolio-card analytics">
+                        <h4>Housing Value Modeling</h4>
+                        <p>Statistical modeling project examining predictors of housing values through regression and model diagnostics.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Regression</li><li>Statistical modeling</li><li>Data analysis</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1TYDkt5S7DPCnu6HTCMomzSuiBlnRzHgm/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Housing Value Modeling">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card analytics">
+                        <h4>Healthcare Analytics</h4>
+                        <p>Management information systems project using data analysis to examine healthcare trends and communicate findings.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Business intelligence</li><li>Data analysis</li><li>Excel</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1JVwsAzmPKkE2unvEnsg_jzwYEtvAgC_e/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Healthcare Analytics">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card analytics">
+                        <h4>NovaMart Retail Analytics</h4>
+                        <p>Applied Excel-based analytics to retail planning and forecasting, translating data into business insights.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Forecasting</li><li>Retail analytics</li><li>Excel</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/18Q1JLLkOsCoItmjwAJFIE_4u8RASe7-C/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for NovaMart Retail Analytics">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card analytics">
+                        <h4>NJ Volunteering</h4>
+                        <p>PLTW engineering capstone: researched and prototyped a local volunteer discovery website with a three-person team.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>HTML/CSS/JS</li><li>Product development</li><li>GitHub</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/11RmOq_CWdiph-0pp3XrF_0VWesMyIn4c/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for NJ Volunteering">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card analytics">
+                        <h4>Harmonia</h4>
+                        <p>Collaborated with Kode With Klossy peers to develop a mental wellness app with mood tracking, journaling, and meditation resources.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>SwiftUI</li><li>UI/UX</li><li>App development</li></ul>
+                        <a class="portfolio-card-link" href="https://github.com/anikabandwar/Harmonia" target="_blank" rel="noopener noreferrer" aria-label="View repository for Harmonia">View repository <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+            <div class="portfolio-group" data-category="strategy">
+                <h3 class="portfolio-group-heading">Business Strategy &amp; Operations</h3>
+                <div class="portfolio-grid">
+                    <article class="portfolio-card strategy">
+                        <h4>Oura × Costco</h4>
+                        <p>Simulated B2B sales engagement using SPIN discovery, LAER objection handling, and tailored retail rollout strategies.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>B2B selling</li><li>Negotiation</li><li>Strategic partnerships</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1m5llA3ce74x8Um88JZKeMuOBDuVCdS9b/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Oura × Costco">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="portfolio-card strategy">
+                        <h4>Campus Clean</h4>
+                        <p>Hypothetical student cleaning venture with market-entry planning, SIPOC process mapping, and performance-measure development.</p>
+                        <ul class="portfolio-tags" aria-label="Skills"><li>Operations</li><li>KPI design</li><li>Entrepreneurship</li></ul>
+                        <a class="portfolio-card-link" href="https://drive.google.com/file/d/1v3jnJyZ038r9cCTEgirUeoI8975cChjD/view" target="_blank" rel="noopener noreferrer" aria-label="View case study for Campus Clean">View case study <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
         </div>
-
-    </div>
-
-    <div class="project-arrow">
-        ↗
-    </div>
-
-</a>
-
-
-<!-- PROJECT 2 -->
-
-<a href="https://github.com/anikabandwar/Harmonia"
-   class="project reveal">
-
-    <div class="project-number">
-        02
-    </div>
-
-    <div>
-
-        <h3>
-            Harmonia
-        </h3>
-
-        <p>
-            Collaborated with a global team through Kode With Klossy to design and develop a mental wellness app featuring mood tracking, journaling, and meditation resources.
-        </p>
-
-        <div class="project-tags">
-            <span class="tag">Swift</span>
-            <span class="tag">SwiftUI</span>
-            <span class="tag">UX/UI</span>
-            <span class="tag">Teamwork</span>
-        </div>
-
-    </div>
-
-    <div class="project-arrow">
-        ↗
-    </div>
-
-</a>
-
-
-<!-- PROJECT 3 -->
-
-<a href="https://sites.google.com/view/anikabandwar/edd/final-presentation/?pli=1&authuser=0"
-   class="project reveal">
-
-    <div class="project-number">
-        03
-    </div>
-
-    <div>
-
-        <h3>
-            NJ Volunteering
-        </h3>
-
-        <p>
-            Developed a web-based platform designed to make local volunteer opportunities easier to find and encourage greater community participation.
-        </p>
-
-        <div class="project-tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Community Impact</span>
-        </div>
-
-    </div>
-
-    <div class="project-arrow">
-        ↗
-    </div>
-
-</a>
-
-        </div>
-
     </section>
 
 
@@ -2197,6 +2209,18 @@
 
             }
         );
+
+    
+        // Portfolio filtering leaves all work visible when JavaScript is disabled.
+        const portfolioFilters = document.querySelectorAll(".portfolio-filters button");
+        const portfolioGroups = document.querySelectorAll(".portfolio-group");
+        portfolioFilters.forEach(button => {
+            button.addEventListener("click", () => {
+                const selected = button.dataset.filter;
+                portfolioFilters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+                portfolioGroups.forEach(group => { group.hidden = selected !== "all" && group.dataset.category !== selected; });
+            });
+        });
 
     </script>
 
