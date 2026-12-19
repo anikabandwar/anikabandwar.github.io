@@ -1502,7 +1502,31 @@
             .intro-grid article:nth-child(3) { background:var(--white); }
             .intro-grid article:nth-child(4) { background:var(--soft-pink); }
         }
-    </style>
+    
+        .bookcase { display:flex; justify-content:center; gap:5%; margin:44px auto 0; max-width:990px; position:relative; isolation:isolate; container-type:inline-size; }
+        .bookcase::before { content:""; position:absolute; inset:auto 0 -15px; height:16px; background:linear-gradient(#e6c7a5 30%,#bd9470 32%,#a97b57); border-radius:3px; box-shadow:0 12px 15px #50321830; z-index:-1; }
+        .bookcase>div { width:26%; }
+        .volume { width:100%; min-height:36cqw; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4cqw 2cqw 4cqw 3cqw; background:linear-gradient(90deg,#0003,transparent 3%,#fff2 5%,#0003 6%,transparent 8%),var(--cloth); border:0; border-radius:7px 3px 3px 7px; color:#fff6e4; outline:1px solid #eac89099; outline-offset:-1.8cqw; box-shadow:2px 0 #eadbc4,4px 0 var(--cloth),6px 6px 12px #41262033; cursor:pointer; font:500 2.8cqw/1.16 "Playfair Display",serif; }
+        .volume small { color:#f8deaf; font:500 1.45cqw/1.4 sans-serif; letter-spacing:.06em; }
+        .volume svg { width:36%; fill:none; stroke:#efcb92; stroke-width:1.6; }
+        .volume:hover,.volume:focus-visible { transform:translateY(-8px); }
+        .volume:focus-visible { outline:3px solid var(--brown); outline-offset:6px; }
+        @media(prefers-reduced-motion:no-preference){ .volume { transition:transform .25s; } }
+        .chapter { margin:auto; width:min(92vw,570px); padding:clamp(24px,5vw,52px); background:var(--cream); color:var(--brown); border:0; border-left:10px solid var(--cloth); border-radius:6px; line-height:1.65; }
+        .chapter::backdrop { background:#271f1bc2; }
+        .chapter form { float:right; }
+        .chapter button { background:none; border:none; color:inherit; font-size:28px; cursor:pointer; width:40px; }
+        .chapter h3 { font:500 1.9rem/1.2 "Playfair Display",serif; margin:18px 0; }
+        .chapter p { margin-bottom:16px; }
+        .chapter a { color:var(--cloth); text-decoration:underline; }
+        @media(max-width:760px){
+            .bookcase { flex-direction:column; gap:22px; align-items:center; }
+            .bookcase>div { width:min(100%,240px); border-bottom:9px solid #b58d67; padding:0 16px; }
+            .bookcase::before { display:none; }
+            .volume { min-height:255px; padding:24px 16px 24px 22px; font-size:22px; outline-offset:-10px; }
+            .volume small { font-size:12px; }
+        }
+</style>
 
 </head>
 
@@ -1690,23 +1714,47 @@
     <section id="experience" class="profile-section">
         <div class="profile-wrap">
             <h2 class="profile-title">What I've <em>been doing.</em></h2>
-            <div class="experience-list">
-                <article class="experience-entry">
-                    <div><p class="experience-context">Currently</p><h3>IT business development</h3></div>
-                    <p>Exploring the business side of technology, with an interest in how companies identify opportunities and build relationships.</p>
-                </article>
-                <article class="experience-entry">
-                    <div><p class="experience-context">Education</p><h3>Rutgers Business School</h3></div>
-                    <p>Finance and Marketing, with a Psychology minor. My coursework and projects span financial modeling, consumer behavior, analytics, and management.</p>
-                </article>
-                <article class="experience-entry">
-                    <div><p class="experience-context">Community &amp; technology</p><h3>Kode With Klossy</h3></div>
-                    <p>Collaborated with peers to build Harmonia, a mental wellness app using Swift and SwiftUI. This experience helped shape my interest in technology that serves people.</p>
-                </article>
-                <article class="experience-entry">
-                    <div><p class="experience-context">Teaching &amp; leadership</p><h3>Engineering academy &amp; substitute teaching</h3></div>
-                    <p>Supported students, helped organize engineering resources, and represented my high school engineering academy at orientations.</p>
-                </article>
+            <p>Choose a book to read my story.</p>
+            <div class="bookcase">
+                <div style="--cloth:#633848">
+                    <button class="volume" type="button" aria-haspopup="dialog" aria-controls="chapter0">
+                        <small>VOL. 01</small>
+                        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 30L30 12 48 30 30 48Z M12 30H48 M30 12V48"/></svg>
+                        <span>IT Business Development</span><small>CDW</small>
+                    </button>
+                    <dialog class="chapter" id="chapter0" aria-labelledby="heading0">
+                        <form method="dialog"><button aria-label="Close book">×</button></form>
+                        <strong>CDW</strong>
+                        <h3 id="heading0">Rutgers from both sides</h3>
+                        <p>As a Rutgers student, I use campus technology every day. At CDW, I get to see how decisions about that technology take shape.</p><p>I support the Rutgers account by building relationships, listening to what people on campus need, and working with my team to identify where technology could help.</p>
+                    </dialog>
+                </div>
+                <div style="--cloth:#35534e">
+                    <button class="volume" type="button" aria-haspopup="dialog" aria-controls="chapter1">
+                        <small>VOL. 02</small>
+                        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 18Q18 10 5 14V45Q18 41 30 49Q42 41 55 45V14Q42 10 30 18V49"/></svg>
+                        <span>Business &amp; Psychology</span><small>Rutgers Business School</small>
+                    </button>
+                    <dialog class="chapter" id="chapter1" aria-labelledby="heading1">
+                        <form method="dialog"><button aria-label="Close book">×</button></form>
+                        <strong>Rutgers Business School</strong>
+                        <h3 id="heading1">How people make decisions</h3>
+                        <p>At Rutgers Business School, I study Finance and Marketing with a minor in Psychology. Managerial Accounting has me asking what a decision will cost a business. Consumer Behavior has me asking what makes a customer choose it.</p><p>In Statistics and Management Information Systems, I’ve used regression analysis and Excel forecasts to analyze data and plan ahead.</p><a href="#projects">Explore my class projects ↓</a>
+                    </dialog>
+                </div>
+                <div style="--cloth:#493e5c">
+                    <button class="volume" type="button" aria-haspopup="dialog" aria-controls="chapter2">
+                        <small>VOL. 03</small>
+                        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M5 49H55 M10 49V24L29 12V49 M29 22L49 30V49 M17 29H22M17 36H22M36 35H42M36 41H42"/></svg>
+                        <span>Real Estate Investing</span><small>Project Destined</small>
+                    </button>
+                    <dialog class="chapter" id="chapter2" aria-labelledby="heading2">
+                        <form method="dialog"><button aria-label="Close book">×</button></form>
+                        <strong>Project Destined</strong>
+                        <h3 id="heading2">What makes a property worth buying?</h3>
+                        <p>During my real estate private equity internship with Project Destined, I worked through that question in Excel. I built financial models to underwrite properties and forecast how costs and financing could affect returns.</p><p>I also explored the industry through bridge programs with Realterm, Greystar, and U.S. Bank and took part in a Women in Real Estate panel.</p><a href="https://drive.google.com/file/d/1ud4uryaVTTXdXEIfkVZfBa08UfJ8U8Rz/view" target="_blank" rel="noopener noreferrer">View my 31-unit underwriting case study ↗</a>
+                    </dialog>
+                </div>
             </div>
         </div>
     </section>
@@ -2021,6 +2069,12 @@
         );
 
     
+        document.querySelectorAll('.volume').forEach(book => {
+            const chapter = document.getElementById(book.getAttribute('aria-controls'));
+            book.addEventListener('click', () => chapter.showModal());
+            chapter.querySelector('a')?.addEventListener('click', () => chapter.close());
+        });
+
         // Portfolio filtering leaves all work visible when JavaScript is disabled.
         const portfolioFilters = document.querySelectorAll(".portfolio-filters button");
         const portfolioGroups = document.querySelectorAll(".portfolio-group");
