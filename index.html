@@ -1494,7 +1494,8 @@
         .intro-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
         .intro-grid article { padding:clamp(22px,3vw,40px); border:1px solid var(--beige); border-radius:22px; background:var(--white); }
         .intro-grid article:nth-child(2), .intro-grid article:nth-child(3) { background:var(--soft-pink); }
-        .intro-grid h3 { font:600 clamp(1.4rem,2.2vw,1.8rem)/1.3 "Playfair Display",serif; margin-bottom:12px; }
+        .intro-grid h3 svg { width:1em; height:1em; flex:none; margin-top:.15em; color:var(--dark-gold); }
+        .intro-grid h3 { display:flex; align-items:flex-start; gap:.38em; font:600 clamp(1.4rem,2.2vw,1.8rem)/1.3 "Playfair Display",serif; margin-bottom:12px; }
         .intro-grid p { line-height:1.7; color:var(--brown); }
         @media (max-width:760px) {
             .intro-grid { grid-template-columns:1fr; gap:14px; }
@@ -1667,19 +1668,19 @@
             <h2 class="profile-title" id="about-heading">Beyond the <em>first impression</em></h2>
             <div class="intro-grid">
                 <article>
-                    <h3>Group Mom</h3>
+                    <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM16.5 7.5l-3 6-6 3 3-6Z"/></svg>Group Mom</h3>
                     <p>I’ve steered the ship for as long as I can remember. In any group, I naturally help set direction while staying receptive to people and what they need.</p>
                 </article>
                 <article>
-                    <h3>Maker at Heart</h3>
+                    <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4M3 21l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16Z M4 16l4 4"/></svg>Maker at Heart</h3>
                     <p>In high school, I thought I wanted to be an engineer. While my career interests have shifted, engineering taught me how to be creative in a strategic way.</p>
                 </article>
                 <article>
-                    <h3>Stress-Tested</h3>
+                    <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2Q16 5 21 5v6q0 7-9 11Q3 18 3 11V5q5 0 9-3ZM8 12l3 3 5-6"/></svg>Stress-Tested</h3>
                     <p>Between wrestling matches, heavy lifts, and tight deadlines, I’ve learned a thing or two about performing under pressure. Give me a challenge and a ticking clock, and I’m in my element.</p>
                 </article>
                 <article>
-                    <h3>Loves an Aha Moment</h3>
+                    <h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 20h4m-3 2h2M12 17v-6l-2-2m2 2 2-2"/></svg>Loves an Aha Moment</h3>
                     <p>There’s a certain look people get when something finally clicks. After years of teaching and tutoring, I still get just as excited about it as they do.</p>
                 </article>
             </div>
