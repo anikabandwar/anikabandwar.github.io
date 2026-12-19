@@ -1451,6 +1451,45 @@
         @media (max-width: 640px) { .portfolio-grid { grid-template-columns:1fr; } .portfolio-card { padding:18px; } .portfolio-filters { gap:7px; margin:24px 0 28px; } .portfolio-filters button { font-size:.78rem; padding:9px 12px; } }
         @media (prefers-reduced-motion:reduce) { .portfolio-card { transition:none; } .portfolio-card:hover { transform:none; } }
 
+    
+        /* Personal biography, experience and credentials */
+        .profile-wrap { max-width:1200px; margin:auto; }
+        .profile-about { display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.25fr); gap:clamp(28px,7vw,100px); align-items:start; }
+        .profile-heading h2, .profile-title { font-family:"Playfair Display",serif; font-size:clamp(2.2rem,5vw,3.5rem); font-weight:500; line-height:1.15; margin:0 0 24px; }
+        .profile-heading h2 em, .profile-title em, .credentials h3 em { color:var(--dark-gold); font-weight:500; }
+        .profile-heading > p { font-size:.94rem; font-weight:500; color:var(--light-brown); line-height:1.6; }
+        .profile-copy { max-width:680px; font-size:1.03rem; line-height:1.85; color:var(--brown); }
+        .profile-copy p + p { margin-top:18px; }
+        .experience-list { border-top:1px solid #d7c4ae; }
+        .experience-entry { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr); gap:22px 45px; align-items:start; padding:23px 0; border-bottom:1px solid #d7c4ae; }
+        .experience-entry h3, .expertise-grid h3, .toolbox h3 { font-size:1.08rem; color:var(--brown); font-weight:600; line-height:1.45; }
+        .experience-context { color:var(--dark-gold); font-size:.76rem; font-weight:600; margin:0 0 5px; }
+        .experience-entry > p, .expertise-grid p, .certificate-list p { font-size:.94rem; color:var(--light-brown); line-height:1.65; }
+        .expertise-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:42px; }
+        .expertise-grid article { border-top:1px solid #d7c4ae; padding:20px 0 24px; }
+        .expertise-grid h3 { margin:0 0 8px; }
+        .toolbox { margin:8px 0 46px; }
+        .tool-list { display:flex; flex-wrap:wrap; gap:8px; margin:15px 0 0; list-style:none; }
+        .tool-list li { padding:7px 12px; border:1px solid #d7c4ae; border-radius:30px; color:var(--brown); font-size:.83rem; background:var(--white); }
+        .credentials h3 { font-family:"Playfair Display",serif; font-size:clamp(1.65rem,3.5vw,2.4rem); font-weight:500; margin:0 0 20px; }
+        .certificate-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+        .certificate-list article { border:1px solid #e2d5c5; border-top:3px solid var(--gold); background:var(--white); padding:20px; border-radius:8px; min-width:0; }
+        .certificate-list h4 { font-weight:600; font-size:1rem; line-height:1.4; margin:0 0 7px; }
+        .profile-section { scroll-margin-top:80px; }
+        #projects, #contact { scroll-margin-top:70px; }
+        nav .nav-links { gap:22px; }
+        nav .nav-links a { font-size:.78rem; letter-spacing:.65px; white-space:nowrap; }
+        @media(max-width:800px) {
+            .profile-about, .experience-entry { grid-template-columns:1fr; gap:14px; }
+            .certificate-list { grid-template-columns:1fr; }
+            .profile-wrap .profile-title { margin-bottom:24px; }
+            section.profile-section:not(.hero) { padding:68px 8%; }
+            nav { padding:12px 5%; gap:16px; }
+            nav .nav-links { display:flex; overflow-x:auto; gap:16px; flex:1; scrollbar-width:thin; padding:8px 0; }
+            nav .nav-links a { font-size:.72rem; }
+        }
+        @media(max-width:560px) { .expertise-grid { grid-template-columns:1fr; } .profile-copy { font-size:.98rem; } }
+
     </style>
 
 </head>
@@ -1481,31 +1520,11 @@
 
 
         <ul class="nav-links">
-
-            <li>
-                <a href="#about">
-                    About
-                </a>
-            </li>
-
-            <li>
-                <a href="#skills">
-                    Skills
-                </a>
-            </li>
-
-            <li>
-                <a href="#projects">
-                    Projects
-                </a>
-            </li>
-
-            <li>
-                <a href="#contact">
-                    Connect
-                </a>
-            </li>
-
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills &amp; Credentials</a></li>
+            <li><a href="#contact">Connect</a></li>
         </ul>
 
     </nav>
@@ -1577,7 +1596,7 @@
         <div class="hero-content">
 
             <p class="eyebrow">
-                Finance • Marketing • Strategy
+                Finance • Marketing • Psychology
             </p>
 
 
@@ -1592,13 +1611,7 @@
 
             <p class="hero-statement">
 
-                I'm a
-
-                <strong>
-                    finance and marketing student
-                </strong>
-
-                who likes digging into data, spotting opportunities, and thinking of creative ways to solve problems.
+                I'm a <strong>finance and marketing student</strong> with a minor in psychology who likes digging into data, spotting opportunities, and thinking of creative ways to solve problems.
 
             </p>
 
@@ -1638,67 +1651,42 @@
          ABOUT
     ========================== -->
 
-    <section id="about">
-
-        <div class="about">
-
-
-            <div class="reveal">
-
-                <p class="section-label">
-                    01 / About Me
-                </p>
-
-
-                <p class="big-quote">
-
-                    Where
-
-                    <span>
-                        numbers
-                    </span>,
-
-                    ideas, and people
-                    come together.
-
-                </p>
-
+        <section id="about" class="profile-section">
+        <div class="profile-wrap profile-about">
+            <div class="profile-heading">
+                <h2>A little <em>about me.</em></h2>
+                <p>Finance and Marketing at Rutgers Business School<br>Minor in Psychology</p>
             </div>
-
-
-            <div class="about-card reveal">
-
-                <h3>
-                    A little about me.
-                </h3>
-
-
-                <p>
-
-                    I'm interested in the intersection
-                    of finance, marketing, analytics,
-                    and strategy.
-
-                    I love taking information that may
-                    initially feel complex and turning
-                    it into insights that help people
-                    make better decisions.
-
-                    <br><br>
-
-                    Whether I'm analyzing data,
-                    researching a market, developing a
-                    strategy, or collaborating with a
-                    team, I'm happiest when analytical
-                    thinking and creativity get to
-                    exist in the same room.
-
-                </p>
-
+            <div class="profile-copy">
+                <p>Hi, I'm Anika! Before college, I studied engineering and learned how to turn an idea into something you can actually build. I still enjoy that process, even though my interests have shifted toward business.</p>
+                <p>I'm currently working in IT business development. Studying finance, marketing, and psychology gives me different ways to look at the same business problem: how the numbers work, what customers need, and why people make the decisions they do.</p>
+                <p>Outside of school and work, I enjoy art, creative projects, and playing piano. I like having something to make just for the fun of it.</p>
             </div>
-
         </div>
+    </section>
 
+    <section id="experience" class="profile-section">
+        <div class="profile-wrap">
+            <h2 class="profile-title">What I've <em>been doing.</em></h2>
+            <div class="experience-list">
+                <article class="experience-entry">
+                    <div><p class="experience-context">Currently</p><h3>IT business development</h3></div>
+                    <p>Exploring the business side of technology, with an interest in how companies identify opportunities and build relationships.</p>
+                </article>
+                <article class="experience-entry">
+                    <div><p class="experience-context">Education</p><h3>Rutgers Business School</h3></div>
+                    <p>Finance and Marketing, with a Psychology minor. My coursework and projects span financial modeling, consumer behavior, analytics, and management.</p>
+                </article>
+                <article class="experience-entry">
+                    <div><p class="experience-context">Community &amp; technology</p><h3>Kode With Klossy</h3></div>
+                    <p>Collaborated with peers to build Harmonia, a mental wellness app using Swift and SwiftUI. This experience helped shape my interest in technology that serves people.</p>
+                </article>
+                <article class="experience-entry">
+                    <div><p class="experience-context">Teaching &amp; leadership</p><h3>Engineering academy &amp; substitute teaching</h3></div>
+                    <p>Supported students, helped organize engineering resources, and represented my high school engineering academy at orientations.</p>
+                </article>
+            </div>
+        </div>
     </section>
 
 
@@ -1706,228 +1694,7 @@
          SKILLS
     ========================== -->
 
-    <section id="skills">
-
-        <div class="skills-section">
-
-            <div class="reveal">
-
-                <p class="section-label">
-                    02 / Skills
-                </p>
-
-
-                <h2 class="section-title">
-
-                    My professional
-
-                    <em>
-                        toolkit.
-                    </em>
-
-                </h2>
-
-            </div>
-
-
-            <div class="skills-grid">
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        01
-                    </p>
-
-                    <h3>
-                        Financial Analysis
-                    </h3>
-
-                    <p>
-                        Financial modeling, valuation
-                        concepts, investment analysis
-                        & research
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        02
-                    </p>
-
-                    <h3>
-                        Marketing Strategy
-                    </h3>
-
-                    <p>
-                        Market research, consumer
-                        insights, positioning &
-                        brand strategy
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        03
-                    </p>
-
-                    <h3>
-                        Excel
-                    </h3>
-
-                    <p>
-                        PivotTables, XLOOKUP, Solver,
-                        financial & data analysis
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        04
-                    </p>
-
-                    <h3>
-                        Data Visualization
-                    </h3>
-
-                    <p>
-                        Tableau dashboards,
-                        storytelling & visual analysis
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        05
-                    </p>
-
-                    <h3>
-                        SQL
-                    </h3>
-
-                    <p>
-                        Queries, joins, aggregation,
-                        filtering & database analysis
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        06
-                    </p>
-
-                    <h3>
-                        Python
-                    </h3>
-
-                    <p>
-                        Data analysis, programming
-                        fundamentals & problem solving
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        07
-                    </p>
-
-                    <h3>
-                        Communication
-                    </h3>
-
-                    <p>
-                        Presentations, public speaking,
-                        teaching & stakeholder
-                        communication
-                    </p>
-
-                </div>
-
-
-                <div class="skill-card reveal">
-
-                    <p class="skill-number">
-                        08
-                    </p>
-
-                    <h3>
-                        Leadership
-                    </h3>
-
-                    <p>
-                        Team collaboration, mentorship,
-                        project management &
-                        adaptability
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================
-         MOVING MARQUEE
-    ========================== -->
-
-    <div class="marquee">
-
-        <div class="marquee-track">
-
-            <span>Finance</span>
-            <span class="dot">✦</span>
-
-            <span>Marketing</span>
-            <span class="dot">✦</span>
-
-            <span>Analytics</span>
-            <span class="dot">✦</span>
-
-            <span>Strategy</span>
-            <span class="dot">✦</span>
-
-            <span>Creativity</span>
-            <span class="dot">✦</span>
-
-            <span>Finance</span>
-            <span class="dot">✦</span>
-
-            <span>Marketing</span>
-            <span class="dot">✦</span>
-
-            <span>Analytics</span>
-            <span class="dot">✦</span>
-
-            <span>Strategy</span>
-            <span class="dot">✦</span>
-
-            <span>Creativity</span>
-            <span class="dot">✦</span>
-
-        </div>
-
-    </div>
+    
 
 
     <!-- =========================
@@ -1937,7 +1704,6 @@
     <section id="projects">
         <div class="projects-section">
             <div>
-                <p class="section-label">03 / Selected Work</p>
                 <h2 class="section-title">Things I've <em>created.</em></h2>
                 <p class="portfolio-intro">A collection of projects across finance, marketing, analytics, and business strategy. Each case study summarizes my approach, contributions, and skills, with links to the original work.</p>
                 <a class="portfolio-folder-link" href="https://drive.google.com/drive/folders/1LbNqCZilxtIYe1TfApR8xQwWo--2cGqd?usp=sharing" target="_blank" rel="noopener noreferrer">Browse all one-pagers on Google Drive <span aria-hidden="true">↗</span></a>
@@ -2050,6 +1816,40 @@
         </div>
     </section>
 
+    <section id="skills" class="profile-section">
+        <div class="profile-wrap">
+            <h2 class="profile-title">What I <em>work with.</em></h2>
+            <div class="expertise-grid">
+                <article><h3>Financial analysis</h3><p>Financial modeling, valuation, investment analysis, real estate underwriting, managerial accounting</p></article>
+                <article><h3>Marketing &amp; psychology</h3><p>Consumer behavior, brand strategy, market research, creative direction, professional selling</p></article>
+                <article><h3>Technology &amp; analytics</h3><p>Data analysis, visualization, database querying, programming fundamentals, web and app prototyping</p></article>
+                <article><h3>Business &amp; strategy</h3><p>Business development, process improvement, project management, stakeholder communication</p></article>
+            </div>
+            <div class="toolbox">
+                <h3>Tools I've used</h3>
+                <ul class="tool-list">
+                    <li>Excel</li>
+                    <li>Tableau</li>
+                    <li>SQL</li>
+                    <li>Python</li>
+                    <li>Canva</li>
+                    <li>PowerPoint</li>
+                    <li>GitHub</li>
+                    <li>HTML / CSS / JavaScript</li>
+                    <li>Xcode / SwiftUI</li>
+                </ul>
+            </div>
+            <div class="credentials">
+                <h3>Always <em>learning.</em></h3>
+                <div class="certificate-list">
+                    <article><h4>INSIDE LVMH Certificate</h4><p>Creation &amp; Branding</p></article>
+                    <article><h4>Six Sigma Certification</h4><p>Process improvement and operational efficiency</p></article>
+                    <article><h4>Project Destined</h4><p>Commercial Real Estate Fundamentals Certificate</p></article>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
     <!-- =========================
          CONTACT
@@ -2059,28 +1859,16 @@
 
         <div class="contact reveal">
 
-            <p class="section-label">
-                04 / Let's Connect
-            </p>
-
-
             <h2>
 
-                Let's create something
-
-                <em>
-                    meaningful.
-                </em>
+                Let's <em>connect.</em>
 
             </h2>
 
 
             <p>
 
-                I'm always excited to connect with
-                people interested in finance,
-                marketing, strategy, technology,
-                and creative problem-solving.
+                I'm always happy to meet new people, talk about business and technology, or hear about opportunities to learn and contribute.
 
             </p>
 
