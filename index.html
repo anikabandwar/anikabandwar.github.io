@@ -1490,6 +1490,17 @@
         }
         @media(max-width:560px) { .expertise-grid { grid-template-columns:1fr; } .profile-copy { font-size:.98rem; } }
 
+    
+        .intro-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+        .intro-grid article { padding:clamp(22px,3vw,40px); border:1px solid var(--beige); border-radius:22px; background:var(--white); }
+        .intro-grid article:nth-child(2), .intro-grid article:nth-child(3) { background:var(--soft-pink); }
+        .intro-grid h3 { font:600 clamp(1.4rem,2.2vw,1.8rem)/1.3 "Playfair Display",serif; margin-bottom:12px; }
+        .intro-grid p { line-height:1.7; color:var(--brown); }
+        @media (max-width:760px) {
+            .intro-grid { grid-template-columns:1fr; gap:14px; }
+            .intro-grid article:nth-child(3) { background:var(--white); }
+            .intro-grid article:nth-child(4) { background:var(--soft-pink); }
+        }
     </style>
 
 </head>
@@ -1651,16 +1662,26 @@
          ABOUT
     ========================== -->
 
-        <section id="about" class="profile-section">
-        <div class="profile-wrap profile-about">
-            <div class="profile-heading">
-                <h2>A little <em>about me.</em></h2>
-                <p>Finance and Marketing at Rutgers Business School<br>Minor in Psychology</p>
-            </div>
-            <div class="profile-copy">
-                <p>Hi, I'm Anika! Before college, I studied engineering and learned how to turn an idea into something you can actually build. I still enjoy that process, even though my interests have shifted toward business.</p>
-                <p>I'm currently working in IT business development. Studying finance, marketing, and psychology gives me different ways to look at the same business problem: how the numbers work, what customers need, and why people make the decisions they do.</p>
-                <p>Outside of school and work, physical fitness is a big part of my life. I'm involved in women's wrestling and Olympic lifting at Rutgers, both of which constantly challenge me to push myself. I've also been dancing since I was five, and I love spending my free time making art and working on creative projects.</p>
+    <section id="about" class="profile-section" aria-labelledby="about-heading">
+        <div class="profile-wrap">
+            <h2 class="profile-title" id="about-heading">Beyond the <em>first impression</em></h2>
+            <div class="intro-grid">
+                <article>
+                    <h3>Group Mom</h3>
+                    <p>I’ve steered the ship for as long as I can remember. In any group, I naturally help set direction while staying receptive to people and what they need.</p>
+                </article>
+                <article>
+                    <h3>Maker at Heart</h3>
+                    <p>In high school, I thought I wanted to be an engineer. While my career interests have shifted, engineering taught me how to be creative in a strategic way.</p>
+                </article>
+                <article>
+                    <h3>Stress-Tested</h3>
+                    <p>Between wrestling matches, heavy lifts, and tight deadlines, I’ve learned a thing or two about performing under pressure. Give me a challenge and a ticking clock, and I’m in my element.</p>
+                </article>
+                <article>
+                    <h3>Loves an Aha Moment</h3>
+                    <p>There’s a certain look people get when something finally clicks. After years of teaching and tutoring, I still get just as excited about it as they do.</p>
+                </article>
             </div>
         </div>
     </section>
